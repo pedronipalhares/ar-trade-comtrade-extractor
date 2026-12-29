@@ -1,0 +1,23 @@
+{
+  "name": "Argentina · Trade Comtrade",
+  "hosts": [
+    "comtradeapi.un.org"
+  ],
+  "credentials": [],
+  "steps": [
+    {
+      "name": "ar_trade_comtrade",
+      "args": [],
+      "env": {},
+      "credentials": [],
+      "outputs": {
+        "datasets": [
+          "AR_EXPORTS_*.csv",
+          "AR_IMPORTS_*.csv"
+        ],
+        "assets": []
+      },
+      "required": []
+    }
+  ]
+}
