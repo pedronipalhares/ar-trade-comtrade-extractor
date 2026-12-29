@@ -4,7 +4,7 @@ Break Argentine exports down by market and product. Compare the same customs def
 
 **Trade and logistics** · Python 3.11 · [Portfolio index](https://github.com/pedronipalhares/equity-research-data)
 
-> **Rate limited** · The offline suite passed. The provider rate-limited the download. Allow the quota to reset before retrying.
+> **Download verified** · The live run produced 14 local file(s) and passed the runner’s output checks. This confirms retrieval at test time. It does not establish that every historical period is complete.
 
 ## Data and method
 
@@ -12,7 +12,7 @@ Break Argentine exports down by market and product. Compare the same customs def
 
 1. [ar_trade_comtrade](extractors/ar_trade_comtrade.py) → `AR_EXPORTS_*.csv`, `AR_IMPORTS_*.csv`.
 
-**Implementation guide** — [`_load_partner_lookup()`](extractors/ar_trade_comtrade.py#L171) · [`_fetch_batch()`](extractors/ar_trade_comtrade.py#L199) · [`_fetch_period()`](extractors/ar_trade_comtrade.py#L236) · [`_load_existing()`](extractors/ar_trade_comtrade.py#L262) · [`_build_summary()`](extractors/ar_trade_comtrade.py#L329) · [`extract_all()`](extractors/ar_trade_comtrade.py#L425) · [`run()`](extractors/ar_trade_comtrade.py#L445)
+**Implementation guide** — [`_load_partner_lookup()`](extractors/ar_trade_comtrade.py#L171) · [`_fetch_batch()`](extractors/ar_trade_comtrade.py#L199) · [`_fetch_period()`](extractors/ar_trade_comtrade.py#L236) · [`_load_existing()`](extractors/ar_trade_comtrade.py#L265) · [`_build_summary()`](extractors/ar_trade_comtrade.py#L332) · [`extract_all()`](extractors/ar_trade_comtrade.py#L428) · [`run()`](extractors/ar_trade_comtrade.py#L448)
 
 ## Installation
 
@@ -30,7 +30,7 @@ python -m pip install -r requirements.txt
 
 The code does not require an API key. Access remains subject to the source provider’s terms and availability.
 
-For a shorter first download set `COMTRADE_START=2026-09` in the environment. The default start is 2010-01. Use a fresh output folder when comparing different backfill windows. Monthly requests are subject to Comtrade quotas.
+For a one-month check set both `COMTRADE_START=2025-06` and `COMTRADE_END=2025-06` in the environment. The end month is inclusive and defaults to the current month. Recent months can be unpublished. The default start is 2010-01. Use a fresh output folder when comparing different backfill windows. Monthly requests are subject to Comtrade quotas.
 
 ## Run and verify
 

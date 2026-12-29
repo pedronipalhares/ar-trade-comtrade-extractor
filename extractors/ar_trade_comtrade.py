@@ -249,7 +249,10 @@ class ArgentinaComtradeTradeExtractor:
         today = date.today()
         # Comtrade publishes Argentina monthly with a ~4-month lag. Probe up to
         # the current month; empty responses are skipped.
-        end_period = f'{today.year:04d}{today.month:02d}'
+        end = pd.Period(os.getenv("COMTRADE_END", f"{today.year}-{today.month:02d}"), freq="M")
+        end_period = end.strftime("%Y%m")
+        if end_period < self.START_PERIOD:
+            raise ValueError("COMTRADE_END must be on or after COMTRADE_START")
         if existing is None or existing.empty:
             return self._month_range(self.START_PERIOD, end_period)
         # Incremental: re-fetch the most recent 3 months (to catch revisions)
