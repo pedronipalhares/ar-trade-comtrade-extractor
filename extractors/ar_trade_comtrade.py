@@ -140,7 +140,7 @@ class ArgentinaComtradeTradeExtractor:
     API_URL = 'https://comtradeapi.un.org/public/v1/preview/C/M/HS'
     PARTNER_REF_URL = 'https://comtradeapi.un.org/files/v1/app/reference/partnerAreas.json'
     REPORTER_CODE = 32  # Argentina (M49)
-    START_PERIOD = '201001'
+    START_PERIOD = os.getenv("COMTRADE_START", "201001").replace("-", "")
     REQUEST_SLEEP = 2.0  # seconds between calls; preview throttles to ~1 req/s
     # A full backfill is ~2000 calls and the preview endpoint sheds the odd
     # request even at nominal pacing. Retry generously: giving up early would

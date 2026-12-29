@@ -4,7 +4,7 @@ Break Argentine exports down by market and product. Compare the same customs def
 
 **Trade and logistics** · Python 3.11 · [Portfolio index](https://github.com/pedronipalhares/equity-research-data)
 
-> **Run timed out** · The offline suite passed. The live check reached its time limit before a complete result was verified. Allow additional time for the initial download.
+> **Rate limited** · The offline suite passed. The provider rate-limited the download. Allow the quota to reset before retrying.
 
 ## Data and method
 
@@ -29,6 +29,8 @@ python -m pip install -r requirements.txt
 ## Access and configuration
 
 The code does not require an API key. Access remains subject to the source provider’s terms and availability.
+
+For a shorter first download set `COMTRADE_START=2026-09` in the environment. The default start is 2010-01. Use a fresh output folder when comparing different backfill windows. Monthly requests are subject to Comtrade quotas.
 
 ## Run and verify
 
